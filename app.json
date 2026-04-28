@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "horgasz-gps",
+    "name": "Horgász GPS",
     "slug": "horgasz-gps",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,20 +10,57 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#2e7d5e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Az app a te helyzetedhez szükséges, hogy pontosan tudd menteni a horgászhelyeidet.",
+        "NSLocationAlwaysUsageDescription": "Az app a te helyzetedhez szükséges, hogy pontosan tudd menteni a horgászhelyeidet."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#2e7d5e"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "package": "com.horgaszgps.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBufpSbTXykUQnTVZPR5m8_iBjI2j8gp-k"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/99fa7298-39b2-4f97-8696-12bdce019963",
+      "enabled": true,
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_LOAD"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Az app a te helyzetedhez szükséges, hogy pontosan tudd menteni a horgászhelyeidet."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "99fa7298-39b2-4f97-8696-12bdce019963"
+      }
     }
   }
 }
